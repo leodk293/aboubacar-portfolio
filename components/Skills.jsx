@@ -12,6 +12,7 @@ import nextjs from "../public/nexjs.png";
 import figma from "../public/figma.png";
 import bootstrap from "../public/bootstrap.png";
 import git from "../public/git.png";
+import typeScript from "../public/typescript.webp";  
 
 const SkillCard = ({ name, logo, index }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -76,17 +77,18 @@ const SkillCard = ({ name, logo, index }) => {
 
 export default function Skills() {
   const skills = [
-    { name: "WordPress", logo: wordpress },
-    { name: "Laravel", logo: laravel },
     { name: "React", logo: react },
+    { name: "Next.js", logo: nextjs },
+    {name: "TypeScript", logo: typeScript },
     { name: "Git", logo: git },
-    { name: "Bootstrap", logo: bootstrap },
     { name: "Tailwind CSS", logo: taiwind },
     { name: "Node.js", logo: nodejs },
     { name: "MongoDB", logo: mongodb },
     { name: "MySQL", logo: mysql },
-    { name: "Next.js", logo: nextjs },
+    { name: "Bootstrap", logo: bootstrap },
     { name: "Figma", logo: figma },
+    { name: "WordPress", logo: wordpress },
+    { name: "Laravel", logo: laravel },
   ];
 
   return (

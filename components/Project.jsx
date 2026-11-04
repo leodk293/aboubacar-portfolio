@@ -101,34 +101,20 @@ const ProjectCard = ({ project, index }) => {
             {project.name}
           </h3>
 
-          {/* Description placeholder with animated bars */}
-          <div className="space-y-2 mb-6 flex-grow">
-            <div className="h-2 bg-slate-700/30 rounded-full overflow-hidden">
-              <div
-                className={`h-full bg-gradient-to-r ${theme.from} ${theme.to} rounded-full transition-all duration-700 origin-left`}
-                style={{
-                  transform: isHovered ? "scaleX(1)" : "scaleX(0.7)",
-                  width: "85%",
-                }}
-              />
-            </div>
-            <div className="h-2 bg-slate-700/30 rounded-full overflow-hidden">
-              <div
-                className={`h-full bg-gradient-to-r ${theme.from} ${theme.to} rounded-full transition-all duration-700 delay-75 origin-left`}
-                style={{
-                  transform: isHovered ? "scaleX(1)" : "scaleX(0.5)",
-                  width: "65%",
-                }}
-              />
-            </div>
-            <div className="h-2 bg-slate-700/30 rounded-full overflow-hidden">
-              <div
-                className={`h-full bg-gradient-to-r ${theme.from} ${theme.to} rounded-full transition-all duration-700 delay-150 origin-left`}
-                style={{
-                  transform: isHovered ? "scaleX(1)" : "scaleX(0.4)",
-                  width: "45%",
-                }}
-              />
+          {/* Project description */}
+          <div className="mb-6 flex-grow">
+            <p className="text-slate-300 leading-relaxed text-base">
+              {project.description}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.tech.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-slate-700 bg-slate-900/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-300"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -210,24 +196,44 @@ const ProjectCard = ({ project, index }) => {
 export default function Project() {
   const projects = [
     {
+      name: "CoinVista",
+      description:
+        "A clean crypto dashboard that tracks market prices, trending assets, and portfolio movement through a modern, data-focused interface.",
+      tech: ["React", "API", "UX"],
+      demoLink: "https://coins-vista.netlify.app/",
+      codeLink: "https://github.com/leodk293/coinVista",
+    },
+    {
       name: "AI Image Generator",
+      description:
+        "A creative AI application that transforms text prompts into visual concepts, combining a user-friendly workflow with fast generation results.",
+      tech: ["Next.js", "AI", "Design"],
       demoLink: "https://ai-image-creator-peach.vercel.app",
       codeLink: "http://github.com/leodk293/ai-image-creator",
     },
     {
-      name: "Anime Website",
+      name: "AnimeVista",
+      description:
+        "A polished anime browsing platform built around discovery, content organization, and smooth user experience for fans exploring shows and genres.",
+      tech: ["Frontend", "UI", "Content"],
       demoLink: "https://anime-vista.netlify.app",
       codeLink: "https://github.com/leodk293/anime-vista",
     },
     {
-      name: "Blog Website",
-      demoLink: "https://neonthoughts.netlify.app",
-      codeLink: "https://github.com/leodk293/blog",
+      name: "Episodic",
+      description:
+        "A streaming-inspired web app focused on content discovery and presentation, with a strong emphasis on clean layout and user engagement.",
+      tech: ["Next.js", "UX", "Streaming"],
+      demoLink: "https://episodic-chtm.vercel.app",
+      codeLink: "https://github.com/leodk293/episodic",
     },
     {
-      name: "Crypto App",
-      demoLink: "https://coins-vista.netlify.app/",
-      codeLink: "https://github.com/leodk293/coinVista",
+      name: "Neon Thoughts",
+      description:
+        "A modern blog experience for publishing and reading articles, designed to feel editorial, readable, and easy to navigate on any device.",
+      tech: ["CMS", "Design", "Content"],
+      demoLink: "https://neonthoughts.netlify.app",
+      codeLink: "https://github.com/leodk293/blog",
     },
   ];
 
@@ -334,11 +340,12 @@ export default function Project() {
             </div>
 
             <p
-              className="text-slate-400 text-lg md:text-xl text-center max-w-2xl mt-4 font-light"
+              className="text-slate-400 text-lg md:text-xl text-center max-w-3xl mt-4 font-light"
               style={{ animation: "slideInScale 0.8s ease-out 0.2s both" }}
             >
-              A collection of projects showcasing my development journey and
-              technical expertise
+              Selected projects that reflect my product thinking, clean frontend
+              implementation, and ability to turn ideas into polished digital
+              experiences.
             </p>
           </div>
 
