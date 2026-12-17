@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Linkedin, Github, Download, Mail, ArrowRight, Sparkles } from "lucide-react";
-import profileImage from "../public/profile-image.png";
+import profileImage from "../public/me.png";
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -23,8 +23,8 @@ export default function Hero() {
 
    const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/RESUME-SOFTWARE-ENGINEER.pdf";
-    link.download = "RESUME-SOFTWARE-ENGINEER.pdf";
+    link.href = "/CV-TRAORE-ABOUBACAR.pdf"; // Path to your CV file in the public folder
+    link.download = "CV-TRAORE-ABOUBACAR.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
